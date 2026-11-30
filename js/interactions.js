@@ -16,3 +16,24 @@ export function selectRoadUser(name) {           // clicking the selected bar ag
 }
 export function onChange(f) { listeners.push(f); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) selectRoadUser(selected); });
+
+const nav = document.querySelector('nav');
+const navToggle = document.querySelector('#nav-toggle');
+if (nav && navToggle) {
+  navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('menu-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('.section-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      nav.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
