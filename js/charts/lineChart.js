@@ -16,6 +16,7 @@ export function lineChart(sel, data) {
     const bx = x(b.year), html = `<strong>${b.year}</strong><br>${b.text}`;
     g.append('line').attr('x1', bx).attr('x2', bx).attr('y1', 0).attr('y2', h)
       .attr('stroke', COLORS.highlight).attr('stroke-dasharray', '4 4').attr('stroke-width', 2);
+    g.append('text').attr('x', bx).attr('y', -8).attr('text-anchor', 'middle').attr('fill', 'currentColor').text(`${b.year} \u24D8`);   // visible label for the marker
     g.append('rect').attr('x', bx - 12).attr('width', 24).attr('height', h).attr('fill', 'transparent')
       .attr('tabindex', 0).attr('aria-label', `${b.year}: ${b.text}`)
       .on('mousemove', e => showTip(e, html)).on('mouseleave', hideTip)

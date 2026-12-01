@@ -37,7 +37,8 @@ export function barChart(sel, data, o) {
       .attr('text-anchor', horiz ? 'start' : 'middle').text(d => fmt(V(d)));
   }
   return { highlight(name) {                       // used to show the selected road user
-    bars.attr('fill', d => (name && L(d) === name) ? COLORS.highlight : fill(d));
+    bars.attr('fill', d => (name && L(d) === name) ? COLORS.highlight : fill(d))
+      .attr('stroke', d => (name && L(d) === name) ? '#1f2933' : 'none').attr('stroke-width', 3);
     if (o.selectable) bars.attr('aria-pressed', d => String(L(d) === name));
   } };
 }

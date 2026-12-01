@@ -4,49 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospitalised road crash injuries in Australia, 2011-2021</title>
+<meta name="theme-color" content="#071f38">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 </head>
 <body>
 <a class="skip" href="#q2">Skip to the road user chart</a>
 <div id="sr-status" class="sr-only" aria-live="polite"></div>
-<nav aria-label="Sections">
-  <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">
-    <span aria-hidden="true">☰</span><span>Sections</span>
-  </button>
-  <div id="section-links" class="section-links">
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="Sections"><a class="brand" href="#overview">DK Team</a><div class="links">
   <a href="#overview">Overview</a><a href="#q1">Trend</a><a href="#q2">Road users</a>
   <a href="#q3">Who</a><a href="#q4">Where</a><a href="#q5">First Nations</a><a href="#q6">Compare</a><a href="#direction">Direction</a><a href="#about">About</a>
-  </div>
-</nav>
-<main>
-  <header id="overview">
+</div></nav>
+<header id="overview"><div class="wrap">
+<p class="eyebrow">Australia · 2011-2021 · BITRE / AIHW</p>
     <h1>Hospitalised road crash injuries, in numbers</h1>
     <p class="lead">Seven questions, one scroll: how many people are admitted to hospital after road crashes, who they are, and where they live. Australia, 2011-2021.</p>
     <div id="kpis" class="kpis"></div>
-  </header>
+  
+<a class="btn" href="#q1">Start exploring ↓</a></div></header>
+<main>
+  
   <div id="error" hidden role="alert">The data files could not be loaded. Open the site through a web server and check the data/ folder.</div>
 
-  <section id="q1"><h2>How have yearly hospitalisations changed since 2011?</h2>
+  <fieldset class="filters"><legend>Period</legend>
+<label><input type="radio" name="range" value="all" checked> 2011-2021</label>
+<label><input type="radio" name="range" value="early"> 2011-2015</label>
+<label><input type="radio" name="range" value="late"> 2016-2021</label>
+<button id="reset-all" type="button">Reset exploration</button>
+<p id="range-status" class="status" aria-live="polite">Showing all years. The trend chart, remoteness charts and “Where should action start?” always use all years.</p></fieldset>
+
+<section id="q1"><h2>How have yearly hospitalisations changed since 2011?</h2>
     <p class="hint">Tip: hover over (or tap) a point to see its value.</p>
     <div id="chart-q1"></div>
+<p class="insight" id="ins-q1"></p>
     <p class="note">Hover over or focus the dashed markers labelled 2012, 2017 and 2020 to read what they mean. Counts, not rates. Source: BITRE/AIHW.</p></section>
 
   <section id="q2"><h2>Who is injured most often?</h2>
     <p class="hint">Tip: click a bar (or focus it and press Enter) to see that road user in the age and sex chart below.</p>
     <p class="status"><span id="q2-status">Showing all road users.</span> <button id="q2-clear" type="button" hidden>Show all road users</button></p>
     <div id="chart-q2"></div>
+<p class="insight" id="ins-q2"></p>
     <p class="note">Cumulative 2011-2021; smaller groups are combined as “Other”. Click a bar (or press Enter) to update the next chart; click again or press Esc to reset.</p></section>
 
   <section id="q3"><h2>Who is affected, by age and sex?</h2>
     <p id="q3-sub" class="sub">All road users</p>
     <div id="chart-q3"></div>
+<p class="insight" id="ins-q3" aria-live="polite"></p>
     <p class="note">Counts, not population rates. Records with a missing age group are excluded.</p></section>
 
   <section id="q4"><h2>Cases and hospital stay by remoteness</h2>
     <p class="explain"><strong>In plain words:</strong> a “bed day” is one day a patient spends in a hospital bed. “Average bed days” is the average length of a hospital stay for people admitted after a road crash.</p>
     <div class="pair"><div id="chart-q4a"></div><div id="chart-q4b"></div></div>
-    <p class="note">Counts, not rates: regions are not compared by risk. Remoteness is the patient's usual residence. Records with missing remoteness are excluded.</p></section>
+    <p class="note">Counts, not rates: regions are not compared by risk. Remoteness is the patient's usual residence. Records with missing remoteness are excluded. Remoteness covers all years.</p></section>
 
   <section id="q5"><h2>First Nations share of hospitalisations, by half-year</h2>
     <p class="explain"><strong>How to read this chart:</strong> each bar is the share of that half-year's hospitalisations that involved First Nations people. The lighter bar is Jul-Dec 2014: the data publisher hides a few small numbers (shown as “n.p.”) to protect privacy, so that half-year is slightly understated.</p>
@@ -59,11 +71,13 @@
     <div id="chart-q6a"></div>
     <h3>Change from 2011 to 2021, by road user</h3>
     <div id="chart-q6b"></div>
+<p class="insight" id="ins-q6"></p>
     <p class="note">Counts, not rates: we do not know how much each group travels, so growth does not mean higher risk. Groups with fewer than 200 cases in 2011 and "Other or unknown" are left out because small numbers swing widely.</p></section>
 
   <section id="q7"><h2>Which age groups does each road user hit?</h2>
     <p class="explain"><strong>How to read this chart:</strong> each row shows how one road user's hospitalisations are spread over age groups. Darker means a bigger share of that row.</p>
     <div id="chart-q7"></div>
+<p class="insight" id="ins-q7"></p>
     <p class="note">Each row adds to 100%, so rows are compared by age profile, not by size. Records with a missing age group are excluded.</p></section>
 
   <section id="direction"><h2>Where should action start?</h2>
@@ -91,6 +105,9 @@
     <p>Limits: only hospital admissions are counted; Victoria (2012) and NSW (2017) have series breaks; small numbers are withheld as “n.p.”; figures are counts, not rates.</p>
     <p>Accessibility: colour-blind-safe palette, keyboard access to bars and markers, tooltips on focus.</p></section>
 </main>
+<footer><div class="wrap"><strong>Hospitalised road crash injuries, Australia 2011-2021</strong>
+<p>Data: Road Safety Data Hub (BITRE) with the AIHW National Hospital Morbidity Database. Figures are counts, not rates. Educational use with attribution.</p>
+<p>COS30045 Data Visualisation, Swinburne University of Technology · Team DK_team</p></div></footer>
 <div id="tooltip" role="tooltip"></div>
 <script type="module" src="js/main.js"></script>
 </body>
